@@ -1,0 +1,445 @@
+/* =========================================
+   GENEL AYARLAR
+========================================= */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    background: #f4f7f6; 
+    color: #333; 
+    line-height: 1.6; 
+}
+
+/* =========================================
+   HEADER VE NAVİGASYON 
+========================================= */
+header { 
+    background: #004a99; 
+    color: white; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    max-width: 1200px; 
+    margin: auto; 
+    padding: 15px 20px; 
+}
+
+.logo-text { 
+    font-weight: bold; 
+    font-size: 1.5rem; 
+    letter-spacing: 1px;
+    color: white;
+}
+
+nav ul { 
+    list-style: none; 
+    display: flex; 
+    gap: 20px; 
+    align-items: center; 
+    margin: 0; 
+    padding: 0; 
+}
+
+a { 
+    color: white; 
+    text-decoration: none; 
+    transition: 0.3s; 
+    font-weight: 500;
+}
+
+a:hover {
+    color: #ddd;
+}
+
+.nav-randevu { 
+    background: #28a745; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    font-weight: bold; 
+    color: white !important;
+}
+
+.nav-randevu:hover { 
+    background: #218838; 
+}
+
+/* =========================================
+   ANA SAYFA - HERO (GİRİŞ) BÖLÜMÜ
+========================================= */
+.hero { 
+    text-align: center; 
+    padding: 60px 20px 100px 20px; 
+    background: white; 
+    border-bottom: 3px solid #004a99; 
+}
+
+/* LOGO MERKEZLEME AYARI */
+.center-logo {
+    display: block;
+    margin: 0 auto 20px auto; 
+    max-height: 150px; 
+    width: auto;
+}
+
+.hero h1 { 
+    font-size: 2.8rem; 
+    color: #004a99; 
+    margin-bottom: 10px; 
+    text-transform: uppercase; 
+}
+
+.hero h2 {
+    font-size: 1.5rem;
+    color: #28a745;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.hero p { 
+    max-width: 800px; 
+    margin: 0 auto 30px auto; 
+    font-size: 1.2rem; 
+    color: #555; 
+}
+
+.features-list {
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-weight: bold;
+    color: #28a745; 
+}
+
+.features-list span i {
+    margin-right: 5px;
+}
+
+.hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cta-button { 
+    background: #004a99; 
+    color: white; 
+    padding: 15px 35px; 
+    border-radius: 5px; 
+    font-size: 1.2rem; 
+    display: inline-block; 
+    font-weight: bold; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+}
+
+.cta-button:hover { 
+    background: #003366; 
+    transform: translateY(-2px); 
+    color: white;
+}
+
+/* =========================================
+   GALERİ BÖLÜMÜ (AÇIKLAMALI KART TASARIMI)
+========================================= */
+.gallery { 
+    padding: 60px 20px; 
+    max-width: 1200px; 
+    margin: auto; 
+    text-align: center; 
+}
+
+.gallery h2 {
+    color: #004a99;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.photo-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 30px; 
+}
+
+/* Kartın Tamamı */
+.photo-card { 
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); 
+    transition: 0.3s; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column; 
+}
+
+.photo-card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15); 
+}
+
+/* Resmin Bulunduğu Alan */
+.img-wrapper {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.photo-card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: 0.5s; 
+}
+
+.photo-card:hover img { 
+    transform: scale(1.05); 
+}
+
+/* Yazı Kısmı */
+.photo-text {
+    padding: 20px;
+    text-align: left;
+    flex-grow: 1; 
+    display: flex;
+    align-items: center; 
+}
+
+.photo-text p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FORMLAR (RANDEVU VE İLETİŞİM SAYFASI)
+========================================= */
+.form-container { 
+    max-width: 500px; 
+    margin: 50px auto; 
+    background: white; 
+    padding: 35px; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+    text-align: center; 
+}
+
+.form-container h2 { 
+    color: #004a99; 
+    margin-top: 0; 
+}
+
+label { 
+    display: block; 
+    text-align: left; 
+    margin-top: 15px; 
+    font-weight: bold; 
+    font-size: 0.95rem; 
+    color: #333;
+}
+
+input, select, textarea, button { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 8px 0; 
+    border: 1px solid #ddd; 
+    border-radius: 6px; 
+    box-sizing: border-box; 
+    font-size: 1rem; 
+    font-family: inherit; 
+}
+
+textarea { 
+    resize: vertical; 
+}
+
+button[type="submit"] { 
+    background: #28a745; 
+    color: white; 
+    border: none; 
+    cursor: pointer; 
+    font-weight: bold; 
+    margin-top: 25px; 
+    transition: 0.3s; 
+    font-size: 1.1rem; 
+    padding: 15px; 
+}
+
+button[type="submit"]:hover { 
+    background: #218838; 
+}
+
+.back-link { 
+    display: block; 
+    margin-top: 20px; 
+    color: #666; 
+    text-decoration: underline; 
+    font-size: 0.9rem; 
+}
+
+/* =========================================
+   ÇOKLU SEÇİM (CHECKBOX) ALANI
+========================================= */
+.checkbox-group { 
+    text-align: left; 
+    background: #f8f9fa; 
+    border: 1px solid #ddd; 
+    padding: 15px; 
+    border-radius: 6px; 
+    margin-top: 10px; 
+    max-height: 250px; 
+    overflow-y: auto; 
+}
+
+.checkbox-group h4 { 
+    margin: 15px 0 5px 0; 
+    color: #004a99; 
+    font-size: 1rem; 
+    border-bottom: 1px solid #ddd; 
+    padding-bottom: 5px; 
+}
+
+.checkbox-group h4:first-child { 
+    margin-top: 0; 
+}
+
+.check-label { 
+    display: flex; 
+    align-items: center; 
+    font-weight: normal; 
+    margin-top: 8px; 
+    font-size: 0.95rem; 
+    cursor: pointer; 
+    color: #444; 
+}
+
+.check-label input[type="checkbox"] { 
+    width: auto; 
+    margin: 0 10px 0 0; 
+    cursor: pointer; 
+    transform: scale(1.2); 
+}
+
+/* =========================================
+   İLETİŞİM SAYFASI SOSYAL MEDYA İKONLARI
+========================================= */
+.contact-links { 
+    margin-top: 25px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+}
+
+.contact-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    padding: 15px; 
+    background: #f8f9fa; 
+    border-radius: 10px; 
+    color: #333; 
+    font-weight: 600; 
+    border: 1px solid #eee; 
+    transition: 0.3s; 
+}
+
+.contact-item i { 
+    font-size: 1.5rem; 
+    width: 30px; 
+    text-align: center; 
+}
+
+.insta:hover { color: #E1306C; border-color: #E1306C; background: #fff5f8; }
+.wp:hover { color: #25D366; border-color: #25D366; background: #f0fff4; }
+.phone:hover { color: #004a99; border-color: #004a99; background: #f0f7ff; }
+
+/* =========================================
+   FOOTER VE MOBİL UYUM (RESPONSIVE)
+========================================= */
+/* =========================================
+   FOOTER VE MOBİL UYUM (RESPONSIVE)
+========================================= */
+footer { 
+    text-align: center; 
+    padding: 30px; 
+    color: #888;
+    width: 100%;
+}
+
+/* YORUM VE DENEYİMLER BÖLÜMÜ */
+.review-section {
+    display: flex !important;
+    justify-content: center !important;
+    padding: 60px 20px !important;
+    background-color: #f4f7f6;
+}
+
+.review-form-container {
+    width: 100% !important;
+    max-width: 500px !important;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    text-align: center; /* Her şeyi ortalar */
+}
+
+.section-title {
+    color: #004a99;
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.customer-experiences p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* Tüm Yorumları Gör Butonu */
+.all-reviews-btn {
+    display: inline-block;
+    background-color: #28a745; /* Yeşil tonu (farklılaşması için) */
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.all-reviews-btn:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+/* Form Elemanları */
+#reviewForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+#reviewForm input, #reviewForm select, #reviewForm textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+#reviewForm button {
+    background-color: #004a99;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}

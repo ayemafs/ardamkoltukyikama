@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randevu Oluştur | Ardam Koltuk Yıkama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-text">ARDAM KOLTUK YIKAMA</div>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+                <li><a href="randevu.html" class="nav-randevu">Randevu Al</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="form-container">
+        <h2>Ardam Koltuk Yıkama</h2>
+        <p>Randevu bilgilerinizi giriniz.</p>
+        <form id="appointmentForm">
+            <label>Ad Soyad:</label>
+            <input type="text" id="ad_soyad" placeholder="Adınız Soyadınız" required>
+
+            <label>Telefon:</label>
+            <input type="tel" id="telefon" placeholder="05XXXXXXXXX" 
+                   pattern="\d{10,11}" title="Lütfen sadece rakam giriniz" required>
+
+            <label>Açık Adres:</label>
+            <textarea id="adres" rows="3" placeholder="Mahalle, Sokak, Bina No, Kapı No, İlçe..." required></textarea>
+
+            <label>Tarih Seçin:</label>
+            <input type="date" id="tarih" required>
+
+            <label>Saat Dilimi Seçin:</label>
+            <select id="hours" required>
+                <option value="">Saat Seçiniz...</option>
+                <script>
+                    let start = 12.0;
+                    for(let i=0; i<27; i++){
+                        let h = Math.floor(start);
+                        let m = (start % 1 === 0) ? "00" : "30";
+                        let next = start + 0.5;
+                        let nh = Math.floor(next);
+                        let nm = (next % 1 === 0) ? "00" : "30";
+                        let dH = h >= 24 ? "0" + (h-24) : (h < 10 ? "0"+h : h);
+                        let dNH = nh >= 24 ? "0" + (nh-24) : (nh < 10 ? "0"+nh : nh);
+                        document.write(`<option value="${dH}:${m} - ${dNH}:${nm}">${dH}:${m} - ${dNH}:${nm}</option>`);
+                        start += 0.5;
+                        if(start > 24.5) break; 
+                    }
+                </script>
+            </select>
+
+            <label>Yıkanacak Ürünleri Seçiniz (Birden fazla seçebilirsiniz):</label>
+            <div class="checkbox-group">
+                <h4>Koltuk Grupları</h4>
+                <label class="check-label"><input type="checkbox" name="model" value="Düz Koltuk Minderli"> Düz Koltuk Minderli</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Düz Koltuk Mindersiz"> Düz Koltuk Mindersiz</label>
+                <label class="check-label"><input type="checkbox" name="model" value="L Koltuk"> L Koltuk</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Spor Model"> Spor Model</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Avangarde Takım"> Avangarde Takım</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Chester Takım"> Chester Takım</label>
+
+                <h4>Yatak Yıkama</h4>
+                <label class="check-label"><input type="checkbox" name="model" value="Tek Kişilik (Tek Yüz)"> Tek Kişilik (Tek Yüz)</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Tek Kişilik (Çift Yüz)"> Tek Kişilik (Çift Yüz)</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Çift Kişilik (Tek Yüz)"> Çift Kişilik (Tek Yüz)</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Çift Kişilik (Çift Yüz)"> Çift Kişilik (Çift Yüz)</label>
+
+                <h4>Özel</h4>
+                <label class="check-label"><input type="checkbox" name="model" value="Araç Koltuğu"> Araç Koltuğu</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Sandalye"> Sandalye</label>
+                <label class="check-label"><input type="checkbox" name="model" value="Puf"> Puf</label>
+            </div>
+
+            <button type="submit">Randevuyu Tamamla</button>
+            <a href="index.html" class="back-link">Ana Sayfaya Dön</a>
+        </form>
+    </div>
+
+    <script>
+        const dateInput = document.getElementById('tarih');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        document.getElementById('telefon').addEventListener('input', function (e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.querySelector('button[type="submit"]');
+            submitBtn.innerText = "Sistem Kontrol Ediliyor...";
+            submitBtn.disabled = true;
+
+            const ad = document.getElementById('ad_soyad').value;
+            const tel = document.getElementById('telefon').value;
+            const adres = document.getElementById('adres').value;
+            const tarih = document.getElementById('tarih').value;
+            const saat = document.getElementById('hours').value;
+            
+            const secilenKutular = document.querySelectorAll('input[name="model"]:checked');
+            let secilenModeller = [];
+            secilenKutular.forEach((kutu) => { secilenModeller.push(kutu.value); });
+
+            if(secilenModeller.length === 0) {
+                alert("Lütfen en az bir tane yıkanacak ürün seçin.");
+                submitBtn.innerText = "Randevuyu Tamamla"; submitBtn.disabled = false;
+                return;
+            }
+
+            if(tel.length < 10) {
+                alert("Lütfen geçerli bir telefon numarası girin.");
+                submitBtn.innerText = "Randevuyu Tamamla"; submitBtn.disabled = false;
+                return;
+            }
+
+            const modelMetni = secilenModeller.join(", ");
+
+            // 1. AŞAMA: GOOGLE TABLOYA SOR (AYNI SAAT DOLU MU?)
+            // Daha önce aldığın en son çalışan hatasız Google Sheets linkin:
+            const scriptURL = "https://script.google.com/macros/s/AKfycby_2kiL004GfM5vA4fumP_XMUCxk5bC1Ub94zUQLEUdhEQxfYNqGXkUlp8DfYuQnnGe/exec";
+            
+            const urlWithParams = scriptURL + "?tarih=" + encodeURIComponent(tarih) + 
+                                  "&saat=" + encodeURIComponent(saat) + 
+                                  "&ad=" + encodeURIComponent(ad) + 
+                                  "&tel=" + encodeURIComponent(tel) + 
+                                  "&adres=" + encodeURIComponent(adres) + 
+                                  "&model=" + encodeURIComponent(modelMetni);
+
+            fetch(urlWithParams)
+            .then(response => response.json())
+            .then(data => {
+                if(data.status === 'error') {
+                    // EĞER DOLUYSA BURASI ÇALIŞIR
+                    alert("⚠️ Maalesef seçtiğiniz tarih ve saat dolu! Lütfen başka bir saat seçiniz.");
+                    submitBtn.innerText = "Randevuyu Tamamla"; 
+                    submitBtn.disabled = false;
+                } else {
+                    // EĞER BOŞSA VE TABLOYA YAZILDIYSA YENİ TELEGRAM BOTUNA MESAJ AT
+                    const botToken = "8549862475:AAF_3oW6DQDlLJGhrWPZbNGRz0juzjbJ0xE";
+                    const chatId = "6935660728";
+
+                    const mesaj = `🔥 *YENİ RANDEVU GELDİ!*%0A%0A` +
+                                 `👤 *İsim:* ${ad}%0A` +
+                                 `📞 *Tel:* ${tel}%0A` +
+                                 `📍 *Adres:* ${adres}%0A` +
+                                 `🛋 *Ürünler:* ${modelMetni}%0A` +
+                                 `📅 *Tarih:* ${tarih}%0A` +
+                                 `⏰ *Saat:* ${saat}`;
+
+                    const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${mesaj}&parse_mode=Markdown`;
+
+                    fetch(telegramUrl).then(() => {
+                        alert("✅ Randevunuz başarıyla oluşturuldu! Sizi en kısa sürede arayacağız.");
+                        window.location.href = "index.html";
+                    });
+                }
+            })
+            .catch(error => {
+                alert("İnternet bağlantısında bir sorun oluştu.");
+                submitBtn.innerText = "Randevuyu Tamamla"; 
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

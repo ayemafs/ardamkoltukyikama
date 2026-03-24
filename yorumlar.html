@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri Yorumları | Ardam Koltuk Yıkama</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo-text">ARDAM KOLTUK YIKAMA</div>
+            <ul>
+                <li><a href="index.html">Ana Sayfa</a></li>
+                <li><a href="iletisim.html">İletişim</a></li>
+                <li><a href="randevu.html" class="nav-randevu">Randevu Al</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="reviews-page">
+        <h1>Müşterilerimizin Değerli Yorumları</h1>
+        <p>Erzurum'un her köşesinden gelen gerçek kullanıcı deneyimleri.</p>
+        
+        <div id="reviews-container" class="reviews-grid">
+            <p>Yorumlar yükleniyor...</p>
+        </div>
+
+        <a href="index.html" class="back-link">Ana Sayfaya Dön</a>
+    </section>
+
+    <script>
+    // YENİ LİNKİNİZ ENTEGRE EDİLDİ
+    const scriptURL = "https://script.google.com/macros/s/AKfycby_2kiL004GfM5vA4fumP_XMUCxk5bC1Ub94zUQLEUdhEQxfYNqGXkUlp8DfYuQnnGe/exec";
+
+    function loadReviews() {
+        fetch(scriptURL + "?type=getReviews")
+        .then(res => res.json())
+        .then(data => {
+            const container = document.getElementById('reviews-container');
+            container.innerHTML = "";
+            
+            if(data.length === 0) {
+                container.innerHTML = "<p>Henüz onaylanmış yorum bulunmuyor.</p>";
+                return;
+            }
+
+            data.forEach(rev => {
+                // Yönetici cevabı varsa kutu içinde gösterir
+                let cevapKutusu = rev.cevap ? `
+                    <div class="admin-reply" style="background:#f0f7ff; padding:10px; margin-top:10px; border-left:4px solid #004a99; border-radius:5px; font-size:0.9rem; text-align:left;">
+                        <strong style="color:#004a99; display:block;">Ardam Koltuk Yıkama'nın Yanıtı:</strong>
+                        <p style="margin:5px 0 0 0; font-style:italic; color:#444;">${rev.cevap}</p>
+                    </div>` : "";
+
+                container.innerHTML += `
+                    <div class="review-card">
+                        <h4>${rev.isim}</h4>
+                        <div class="stars">${"⭐".repeat(rev.puan)}</div>
+                        <p style="font-weight:500;">"${rev.yorum}"</p>
+                        ${cevapKutusu}
+                    </div>`;
+            });
+        }).catch(() => {
+            document.getElementById('reviews-container').innerHTML = "<p>Yorumlar şu an yüklenemedi.</p>";
+        });
+    }
+    
+    window.onload = loadReviews;
+</script>
+
+    <footer><p>&copy; 2026 Ardam Koltuk Yıkama. Tüm hakları saklıdır.</p></footer>
+</body>
+</html>
